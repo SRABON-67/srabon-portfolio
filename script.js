@@ -58,9 +58,9 @@ if (!reduceMotion.matches && "IntersectionObserver" in window) {
     });
   }, { rootMargin: "0px 0px -14% 0px", threshold: 0.15 });
 
-  document.querySelectorAll(".hero-copy, .hero-visual, .section-heading, .about-copy, .section-topline, .education-item, .project-story, .contact-card > *").forEach((element) => {
+  document.querySelectorAll(".hero-copy, .hero-visual, .section-heading, .about-copy, .section-topline, .education-item, .project-story, .photo-card, .contact-card > *").forEach((element) => {
     element.classList.add("scroll-reveal");
-    if (element.matches(".education-item, .project-story")) {
+    if (element.matches(".education-item, .project-story, .photo-card")) {
       const siblingIndex = Array.from(element.parentElement.children).indexOf(element);
       element.style.setProperty("--reveal-delay", `${siblingIndex * 120}ms`);
     }
