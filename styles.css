@@ -124,10 +124,11 @@ h1, h2, h3 { font-family: var(--display); }
 .button-light:hover { background: #e4efe9; }
 .contact-email { display: inline-flex; margin-top: 17px; color: #fff; font-size: 12px; font-weight: 600; }
 .contact-email:hover { text-decoration: underline; }
-.social-links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 18px; }
-.social-links a { color: #bac3bb; font-size: 11px; font-weight: 600; }
-.social-links a:hover { color: #fff; text-decoration: underline; }
-.contact-location { display: block; margin-top: 22px; color: #a9b5aa; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+.social-links-label { margin: 15px 0 8px; color: #a9b5aa; font-size: 8px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.social-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.social-links a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 4px; background: rgba(255, 255, 255, .04); color: #e5ebe6; font-size: 10px; font-weight: 600; }
+.social-links a:hover { border-color: var(--green); background: rgba(255, 255, 255, .08); color: #fff; }
+.contact-location { display: block; margin-top: 16px; color: #a9b5aa; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
 .contact-location .status-dot { margin-right: 6px; }
 .site-footer { display: grid; min-height: 85px; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 22px; border-top: 1px solid var(--line); }
 .footer-mark { width: 28px; height: 28px; font-size: 9px; }
