@@ -40,8 +40,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=6">
-    <script src="script.js?v=5" defer></script>
+    <link rel="stylesheet" href="styles.css?v=8">
+    <script src="script.js?v=8" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -83,7 +83,7 @@
           <div class="photo-frame">
             <img class="photo-backdrop" src="assets/srabon-outdoor.png" alt="" aria-hidden="true" fetchpriority="high">
             <img class="hero-photo is-visible" src="assets/srabon-outdoor.png" alt="Mominul outdoors at a university event" fetchpriority="high">
-            <video class="hero-video" src="assets/diu-ride-share-loop.mp4" poster="assets/diu-ride-share-poster.jpg" muted playsinline preload="auto" data-duration="8000" aria-label="Mominul introducing DIU Ride Share"></video>
+            <video class="hero-video" src="assets/diu-ride-share-loop.mp4?v=2" poster="assets/diu-ride-share-poster.jpg?v=2" muted playsinline preload="auto" data-duration="8000" aria-label="Mominul introducing DIU Ride Share"></video>
             <img class="hero-photo" src="assets/srabon-gaming.png" alt="Mominul at his gaming and computer setup" loading="lazy">
             <img class="hero-photo" src="assets/srabon-motorcycle-01.png" alt="Mominul sitting on a motorcycle in a dark shirt" loading="lazy">
             <img class="hero-photo" src="assets/srabon-motorcycle-02.png" alt="Mominul on a motorcycle wearing a full-face helmet" loading="lazy">
@@ -261,5 +261,55 @@
       <a href="#home">BACK TO TOP ↑</a>
       <span class="copyright">© <span id="current-year"></span></span>
     </footer>
+
+    <button class="friendly-cat" type="button" aria-label="Say hi to Antropi the friendly cat">
+      <span class="cat-speech" aria-hidden="true">Hi! I’m Antropi 🐾</span>
+      <svg viewBox="0 0 128 144" aria-hidden="true" focusable="false">
+        <path class="cat-tail" d="M91 117c28 11 31-20 12-29" />
+        <g class="cat-leg cat-hind-left">
+          <path class="cat-leg-outline" d="M43 105Q38 116 38 126" />
+          <path class="cat-leg-fill" d="M43 105Q38 116 38 126" />
+          <ellipse class="cat-foot-outline" cx="38" cy="129" rx="10" ry="6" />
+          <ellipse class="cat-foot-fill" cx="38" cy="129" rx="8" ry="4" />
+          <path class="cat-toes" d="M34 129v2m5-2v2m5-2v2" />
+        </g>
+        <g class="cat-leg cat-hind-right">
+          <path class="cat-leg-outline" d="M84 105Q90 116 90 126" />
+          <path class="cat-leg-fill" d="M84 105Q90 116 90 126" />
+          <ellipse class="cat-foot-outline" cx="90" cy="129" rx="10" ry="6" />
+          <ellipse class="cat-foot-fill" cx="90" cy="129" rx="8" ry="4" />
+          <path class="cat-toes" d="M86 129v2m5-2v2m5-2v2" />
+        </g>
+        <ellipse class="cat-body" cx="64" cy="111" rx="33" ry="25" />
+        <path class="cat-ear cat-ear-left" d="M35 46 31 16l25 18z" />
+        <path class="cat-ear cat-ear-right" d="m75 34 24-19-2 33z" />
+        <path class="cat-ear-inner" d="m37 38-2-14 12 10zm44-5 12-9-1 18z" />
+        <ellipse class="cat-face" cx="64" cy="55" rx="40" ry="35" />
+        <ellipse class="cat-eye" cx="48" cy="55" rx="6" ry="8" />
+        <ellipse class="cat-eye" cx="79" cy="55" rx="6" ry="8" />
+        <g class="cat-pupils">
+          <ellipse cx="49" cy="56" rx="2.6" ry="4.3" />
+          <ellipse cx="80" cy="56" rx="2.6" ry="4.3" />
+        </g>
+        <path class="cat-whiskers" d="m33 71-22-5m23 11-21 2m82-8 22-5m-23 11 21 2" />
+        <path class="cat-nose" d="m60 69 4-3 4 3-4 4z" />
+        <path class="cat-mouth" d="M64 73v4m0 0c-5 6-10 2-10 0m10 0c5 6 10 2 10 0" />
+        <ellipse class="cat-tongue" cx="64" cy="84" rx="5" ry="8" />
+        <g class="cat-leg cat-front-left">
+          <path class="cat-leg-outline" d="M52 101Q52 115 51 126" />
+          <path class="cat-leg-fill" d="M52 101Q52 115 51 126" />
+          <ellipse class="cat-foot-outline" cx="51" cy="129" rx="9" ry="5.5" />
+          <ellipse class="cat-foot-fill" cx="51" cy="129" rx="7" ry="3.5" />
+          <path class="cat-toes" d="M48 129v2m5-2v2m4-2v2" />
+        </g>
+        <g class="cat-leg cat-front-right">
+          <path class="cat-leg-outline" d="M76 101Q76 115 77 126" />
+          <path class="cat-leg-fill" d="M76 101Q76 115 77 126" />
+          <ellipse class="cat-foot-outline" cx="77" cy="129" rx="9" ry="5.5" />
+          <ellipse class="cat-foot-fill" cx="77" cy="129" rx="7" ry="3.5" />
+          <path class="cat-toes" d="M74 129v2m5-2v2m4-2v2" />
+        </g>
+      </svg>
+    </button>
   </body>
 </html>

@@ -111,5 +111,88 @@ primaryNav?.querySelectorAll("a").forEach((link) => {
   });
 });
 
+const friendlyCat = document.querySelector(".friendly-cat");
+const catSpeech = friendlyCat?.querySelector(".cat-speech");
+let catSpeechTimer;
+let lastCatScrollGreeting = 0;
+const catAnimationTimers = new Map();
+
+function showCatMessage(message, duration = 2400) {
+  if (!catSpeech) return;
+  catSpeech.textContent = message;
+  catSpeech.classList.add("is-visible");
+  window.clearTimeout(catSpeechTimer);
+  catSpeechTimer = window.setTimeout(() => catSpeech.classList.remove("is-visible"), duration);
+}
+
+function playCatAnimation(className, duration) {
+  if (!friendlyCat) return;
+  friendlyCat.classList.add(className);
+  window.clearTimeout(catAnimationTimers.get(className));
+  catAnimationTimers.set(className, window.setTimeout(() => friendlyCat.classList.remove(className), duration));
+}
+
+if (friendlyCat) {
+  const startingBounds = friendlyCat.getBoundingClientRect();
+  let catX = startingBounds.left;
+  let catY = startingBounds.top;
+  friendlyCat.style.right = "auto";
+  friendlyCat.style.bottom = "auto";
+  friendlyCat.style.left = "0px";
+  friendlyCat.style.top = "0px";
+
+  function setCatPosition(x, y) {
+    catX = Math.max(8, Math.min(window.innerWidth - friendlyCat.offsetWidth - 8, x));
+    catY = Math.max(8, Math.min(window.innerHeight - friendlyCat.offsetHeight - 8, y));
+    friendlyCat.style.transform = `translate3d(${catX}px, ${catY}px, 0)`;
+  }
+
+  function followPointer(event) {
+    const width = friendlyCat.offsetWidth;
+    const height = friendlyCat.offsetHeight;
+    let x = event.clientX + 22;
+    let y = event.clientY - height * 0.65;
+    if (x + width > window.innerWidth - 8) x = event.clientX - width - 22;
+    if (y < 8) y = event.clientY + 18;
+    setCatPosition(x, y);
+    playCatAnimation("is-following", 520);
+  }
+
+  setCatPosition(catX, catY);
+  showCatMessage("Hi! I’m Antropi 🐾", 4500);
+
+  window.addEventListener("pointermove", (event) => {
+    const bounds = friendlyCat.getBoundingClientRect();
+    const lookX = Math.max(-2.5, Math.min(2.5, ((event.clientX - bounds.left - bounds.width / 2) / bounds.width) * 3));
+    const lookY = Math.max(-2, Math.min(2, ((event.clientY - bounds.top - bounds.height / 2) / bounds.height) * 2));
+    friendlyCat.style.setProperty("--look-x", `${lookX}px`);
+    friendlyCat.style.setProperty("--look-y", `${lookY}px`);
+    followPointer(event);
+  }, { passive: true });
+
+  window.addEventListener("pointerdown", (event) => {
+    followPointer(event);
+    playCatAnimation("is-licking", 1800);
+    showCatMessage("A little lick! 😽");
+  }, { passive: true });
+
+  window.addEventListener("resize", () => setCatPosition(catX, catY));
+
+  window.addEventListener("scroll", () => {
+    playCatAnimation("is-scrolling", 1100);
+
+    if (Date.now() - lastCatScrollGreeting > 7000) {
+      showCatMessage("Hi again! 👋");
+      lastCatScrollGreeting = Date.now();
+    }
+  }, { passive: true });
+
+  friendlyCat.addEventListener("click", (event) => {
+    if (event.detail !== 0) return;
+    playCatAnimation("is-licking", 1800);
+    showCatMessage("Pet me! 🐾");
+  });
+}
+
 const year = document.querySelector("#current-year");
 if (year) year.textContent = String(new Date().getFullYear());
