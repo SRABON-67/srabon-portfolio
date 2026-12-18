@@ -148,13 +148,13 @@ if (friendlyCat) {
     friendlyCat.style.transform = `translate3d(${catX}px, ${catY}px, 0)`;
   }
 
-  function followPointer(event) {
+  function followPointer(event, isTouch = false) {
     const width = friendlyCat.offsetWidth;
     const height = friendlyCat.offsetHeight;
-    let x = event.clientX + 22;
-    let y = event.clientY - height * 0.65;
-    if (x + width > window.innerWidth - 8) x = event.clientX - width - 22;
-    if (y < 8) y = event.clientY + 18;
+    let x = isTouch ? event.clientX - width / 2 : event.clientX + 22;
+    let y = isTouch ? event.clientY - height / 2 : event.clientY - height * 0.65;
+    if (!isTouch && x + width > window.innerWidth - 8) x = event.clientX - width - 22;
+    if (!isTouch && y < 8) y = event.clientY + 18;
     setCatPosition(x, y);
     playCatAnimation("is-following", 520);
   }
@@ -172,7 +172,7 @@ if (friendlyCat) {
     if (!touch) return;
     friendlyCat.classList.add("is-touching");
     lookAtPointer(touch);
-    followPointer(touch);
+    followPointer(touch, true);
     window.clearTimeout(catTouchTimer);
     catTouchTimer = window.setTimeout(() => friendlyCat.classList.remove("is-touching"), 320);
   }
@@ -181,9 +181,10 @@ if (friendlyCat) {
   showCatMessage("Hi! I’m Antropi 🐾", 4500);
 
   window.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch") return;
     lookAtPointer(event);
-    followPointer(event);
+    const isTouch = event.pointerType === "touch";
+    if (isTouch) friendlyCat.classList.add("is-touching");
+    followPointer(event, isTouch);
   }, { passive: true });
 
   window.addEventListener("pointerdown", (event) => {

@@ -251,7 +251,7 @@ h1, h2, h3 { font-family: var(--display); }
   transition: transform 260ms cubic-bezier(.2, .8, .2, 1);
 }
 .friendly-cat:focus-visible { outline: 2px solid #e6ad79; outline-offset: 3px; border-radius: 28px; }
-.friendly-cat.is-touching { transition-duration: 80ms; }
+.friendly-cat.is-touching { transition-duration: 30ms; transition-timing-function: linear; }
 .friendly-cat svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 5px 8px rgb(22 16 11 / 24%)); animation: cat-float 2.8s ease-in-out infinite; }
 .cat-tail { fill: none; stroke: #e8ad7c; stroke-width: 9px; stroke-linecap: round; transform-box: fill-box; transform-origin: 12% 72%; animation: cat-tail-wag 2s ease-in-out infinite; }
 .cat-body { fill: #fff1dc; stroke: #54443a; stroke-width: 2px; }
