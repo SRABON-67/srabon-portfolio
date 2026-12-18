@@ -136,6 +136,7 @@ if (friendlyCat) {
   const startingBounds = friendlyCat.getBoundingClientRect();
   let catX = startingBounds.left;
   let catY = startingBounds.top;
+  let catTouchTimer;
   friendlyCat.style.right = "auto";
   friendlyCat.style.bottom = "auto";
   friendlyCat.style.left = "0px";
@@ -158,23 +159,54 @@ if (friendlyCat) {
     playCatAnimation("is-following", 520);
   }
 
-  setCatPosition(catX, catY);
-  showCatMessage("Hi! I’m Antropi 🐾", 4500);
-
-  window.addEventListener("pointermove", (event) => {
+  function lookAtPointer(event) {
     const bounds = friendlyCat.getBoundingClientRect();
     const lookX = Math.max(-2.5, Math.min(2.5, ((event.clientX - bounds.left - bounds.width / 2) / bounds.width) * 3));
     const lookY = Math.max(-2, Math.min(2, ((event.clientY - bounds.top - bounds.height / 2) / bounds.height) * 2));
     friendlyCat.style.setProperty("--look-x", `${lookX}px`);
     friendlyCat.style.setProperty("--look-y", `${lookY}px`);
+  }
+
+  function followTouch(event) {
+    const touch = event.touches[0] || event.changedTouches[0];
+    if (!touch) return;
+    friendlyCat.classList.add("is-touching");
+    lookAtPointer(touch);
+    followPointer(touch);
+    window.clearTimeout(catTouchTimer);
+    catTouchTimer = window.setTimeout(() => friendlyCat.classList.remove("is-touching"), 320);
+  }
+
+  setCatPosition(catX, catY);
+  showCatMessage("Hi! I’m Antropi 🐾", 4500);
+
+  window.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") return;
+    lookAtPointer(event);
     followPointer(event);
   }, { passive: true });
 
   window.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "touch") return;
     followPointer(event);
     playCatAnimation("is-licking", 1800);
     showCatMessage("A little lick! 😽");
   }, { passive: true });
+
+  document.addEventListener("touchstart", (event) => {
+    followTouch(event);
+    playCatAnimation("is-licking", 1800);
+    showCatMessage("A little lick! 😽");
+  }, { passive: true, capture: true });
+  document.addEventListener("touchmove", followTouch, { passive: true, capture: true });
+  document.addEventListener("touchend", () => {
+    window.clearTimeout(catTouchTimer);
+    catTouchTimer = window.setTimeout(() => friendlyCat.classList.remove("is-touching"), 220);
+  }, { passive: true, capture: true });
+  document.addEventListener("touchcancel", () => {
+    window.clearTimeout(catTouchTimer);
+    catTouchTimer = window.setTimeout(() => friendlyCat.classList.remove("is-touching"), 220);
+  }, { passive: true, capture: true });
 
   window.addEventListener("resize", () => setCatPosition(catX, catY));
 
