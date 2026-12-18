@@ -1,5 +1,5 @@
 const photos = Array.from(document.querySelectorAll(".hero-photo"));
-const photoIndex = document.querySelector(".photo-index");
+const photoBackdrop = document.querySelector(".photo-backdrop");
 const menuToggle = document.querySelector(".menu-toggle");
 const primaryNav = document.querySelector(".primary-nav");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -24,13 +24,13 @@ window.addEventListener("resize", updateScrollProgress);
 updateScrollProgress();
 
 function showPhoto(index) {
+  if (photoBackdrop && photos[index]) {
+    photoBackdrop.src = photos[index].src;
+  }
   photos.forEach((photo, photoNumber) => {
     photo.classList.toggle("is-visible", photoNumber === index);
     photo.setAttribute("aria-hidden", String(photoNumber !== index));
   });
-  if (photoIndex) {
-    photoIndex.textContent = `${String(index + 1).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")}`;
-  }
 }
 
 function startPhotoRotation() {
